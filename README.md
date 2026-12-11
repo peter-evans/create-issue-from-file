@@ -21,6 +21,7 @@ If the file does not exist the action exits silently.
           labels: |
             report
             automated issue
+          type: Bug
 ```
 
 ### Action inputs
@@ -34,7 +35,7 @@ If the file does not exist the action exits silently.
 | `content-filepath` | The file path to the issue content | |
 | `labels` | A comma or newline-separated list of labels | |
 | `assignees` | A comma or newline-separated list of assignees (GitHub usernames) | |
-| `type` | The name of an [issue type](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/managing-issue-types) to set on the issue; the token needs push access to the repository, otherwise GitHub silently ignores it | |
+| `type` | The name of an [issue type](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/managing-issue-types) to set on the issue. The token needs push access to the repository, otherwise GitHub silently ignores the type and the action logs a warning. When updating an issue, omitting this input leaves the existing type unchanged. | |
 
 ### Outputs
 

@@ -19,7 +19,7 @@ inputs:
   assignees:
     description: 'A comma or newline-separated list of assignees (GitHub usernames)'
   type:
-    description: 'The name of the issue type to set on the issue'
+    description: 'The name of the issue type to set on the issue. Requires push access. When updating, omitting this leaves the existing type unchanged.'
 outputs:
   issue-number:
     description: 'The number of the created issue'

@@ -69,6 +69,19 @@ jobs:
             report
             automated issue
           assignees: peter-evans
+          type: Bug
+
+      - name: Check issue type
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ steps.ciff.outputs.issue-number }}
+          EXPECTED_TYPE: Bug
+        run: |
+          actual=$(gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER" --jq '.type.name // ""')
+          if [ "$actual" != "$EXPECTED_TYPE" ]; then
+            echo "::error::Expected issue type '$EXPECTED_TYPE' but found '$actual'"
+            exit 1
+          fi
 
       - name: Test update issue from file
         uses: ./
@@ -80,6 +93,38 @@ jobs:
             report
             automated issue
           assignees: peter-evans
+          type: Task
+
+      - name: Check issue type
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ steps.ciff.outputs.issue-number }}
+          EXPECTED_TYPE: Task
+        run: |
+          actual=$(gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER" --jq '.type.name // ""')
+          if [ "$actual" != "$EXPECTED_TYPE" ]; then
+            echo "::error::Expected issue type '$EXPECTED_TYPE' but found '$actual'"
+            exit 1
+          fi
+
+      - name: Test update issue from file without type
+        uses: ./
+        with:
+          issue-number: ${{ steps.ciff.outputs.issue-number }}
+          title: '[CI] test ${{ matrix.target }}'
+          content-filepath: ./example-content/output.md
+
+      - name: Check issue type is unchanged
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ steps.ciff.outputs.issue-number }}
+          EXPECTED_TYPE: Task
+        run: |
+          actual=$(gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER" --jq '.type.name // ""')
+          if [ "$actual" != "$EXPECTED_TYPE" ]; then
+            echo "::error::Expected issue type '$EXPECTED_TYPE' but found '$actual'"
+            exit 1
+          fi
 
       - name: Close Issue
         uses: peter-evans/close-issue@v3
