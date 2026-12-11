@@ -18,6 +18,8 @@ inputs:
     description: 'A comma or newline-separated list of labels'
   assignees:
     description: 'A comma or newline-separated list of assignees (GitHub usernames)'
+  type:
+    description: 'The name of the issue type to set on the issue'
 outputs:
   issue-number:
     description: 'The number of the created issue'

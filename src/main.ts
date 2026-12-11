@@ -24,7 +24,8 @@ async function run(): Promise<void> {
       title: core.getInput('title'),
       contentFilepath: core.getInput('content-filepath'),
       labels: utils.getInputAsArray('labels'),
-      assignees: utils.getInputAsArray('assignees')
+      assignees: utils.getInputAsArray('assignees'),
+      type: core.getInput('type')
     }
     core.debug(`Inputs: ${inspect(inputs)}`)
 
@@ -50,7 +51,8 @@ async function run(): Promise<void> {
             repo: repo,
             issue_number: inputs.issueNumber,
             title: inputs.title,
-            body: fileContent
+            body: fileContent,
+            type: inputs.type || undefined
           })
           core.info(`Updated issue #${inputs.issueNumber}`)
           return inputs.issueNumber
@@ -60,7 +62,8 @@ async function run(): Promise<void> {
             owner: owner,
             repo: repo,
             title: inputs.title,
-            body: fileContent
+            body: fileContent,
+            type: inputs.type || undefined
           })
           core.info(`Created issue #${issue.number}`)
           return issue.number
