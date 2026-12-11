@@ -74,7 +74,8 @@ function run() {
                 title: core.getInput('title'),
                 contentFilepath: core.getInput('content-filepath'),
                 labels: utils.getInputAsArray('labels'),
-                assignees: utils.getInputAsArray('assignees')
+                assignees: utils.getInputAsArray('assignees'),
+                type: core.getInput('type')
             };
             core.debug(`Inputs: ${(0, util_1.inspect)(inputs)}`);
             const [owner, repo] = inputs.repository.split('/');
@@ -95,7 +96,8 @@ function run() {
                             repo: repo,
                             issue_number: inputs.issueNumber,
                             title: inputs.title,
-                            body: fileContent
+                            body: fileContent,
+                            type: inputs.type || undefined
                         });
                         core.info(`Updated issue #${inputs.issueNumber}`);
                         return inputs.issueNumber;
@@ -106,7 +108,8 @@ function run() {
                             owner: owner,
                             repo: repo,
                             title: inputs.title,
-                            body: fileContent
+                            body: fileContent,
+                            type: inputs.type || undefined
                         });
                         core.info(`Created issue #${issue.number}`);
                         return issue.number;
