@@ -91,6 +91,22 @@ function run() {
             const [owner, repo] = inputs.repository.split('/');
             core.debug(`Repo: ${(0, util_1.inspect)(repo)}`);
             const octokit = github.getOctokit(inputs.token);
+            // If a proxy keeps hanging up, undici 6 reconnects without stopping, even
+            // if the request is aborted. Only ending the process stops it. undici gives
+            // up by itself on a connection that goes quiet for 5 minutes, so wait for
+            // longer.
+            octokit.hook.wrap('request', (request, options) => __awaiter(this, void 0, void 0, function* () {
+                const timer = setTimeout(() => {
+                    core.setFailed("No reply from the GitHub API in 10 minutes. If the runner uses a proxy, check its address, and that it isn't closing connections.");
+                    process.exit();
+                }, 10 * 60 * 1000);
+                try {
+                    return yield request(options);
+                }
+                finally {
+                    clearTimeout(timer);
+                }
+            }));
             // Check the file exists
             if (yield util.promisify(fs.exists)(inputs.contentFilepath)) {
                 // Fetch the file content
